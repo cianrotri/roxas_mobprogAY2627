@@ -3,26 +3,33 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_text.dart';
 
-class NewsFeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
   final int numOfLikes;
-  final bool hasImage;
-  final String? imagePath; // for image post
-  final String? avatarPath;// for icon
+  final String? imageUrl; // for image post
+  final String? avatarPath;// for icon of other users
   static const String currentUserAvatar =
     'assets/icons/grace_icon.jpg';
-  const NewsFeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
     this.numOfLikes = 0,
-    this.hasImage = false,
     required this.date,
-    this.imagePath, // for image post
+    this.imageUrl, // for image post
     this.avatarPath, // for icon
   });
+
+    ImageProvider getImageProvider(String path) {
+    if (path.startsWith('http://') ||
+        path.startsWith('https://')) {
+      return NetworkImage(path);
+    }
+
+    return AssetImage(path);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +46,7 @@ class NewsFeedCard extends StatelessWidget {
                 CircleAvatar(
                   radius: ScreenUtil().setSp(20),
                   backgroundImage: avatarPath != null
-                      ? AssetImage(avatarPath!)
+                      ? getImageProvider(avatarPath!)
                       : null,
                   child: avatarPath == null
                       ? const Icon(Icons.person)
@@ -89,11 +96,14 @@ class NewsFeedCard extends StatelessWidget {
               color: Colors.black,
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
-            hasImage == true
-                ? Image.asset(imagePath!) // this for image post
-                : SizedBox(
-                    height: ScreenUtil().setHeight(1),
-                  ),
+
+            if (imageUrl != null)
+              Image(
+                image: getImageProvider(imageUrl!),
+                width: double.infinity,
+                fit: BoxFit.cover,
+              ),
+
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -141,7 +151,7 @@ class NewsFeedCard extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: ScreenUtil().setSp(15),
-                  backgroundImage: AssetImage(NewsFeedCard.currentUserAvatar),
+                  backgroundImage: AssetImage(PostCard.currentUserAvatar),
                 ), // for the current user icon
                 SizedBox(
                   width: ScreenUtil().setWidth(10),

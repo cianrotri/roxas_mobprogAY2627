@@ -1,29 +1,39 @@
 import 'package:roxas_mobprog/widgets/custom_text.dart';
-
-import '../widgets/custom_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
  
-class Notification extends StatelessWidget {
-  const Notification(
-      {super.key,
-      required this.name,
-      required this.post,
-      required this.description});
+class CustomInformation extends StatelessWidget {
+  const CustomInformation({
+    super.key,
+    required this.name,
+    required this.post,
+    required this.description,
+    this.imageUrl,
+    this.icon,
+  });
  
   final String name;
   final String post;
   final String description;
+  final String? imageUrl;
+  final Widget? icon;
+
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.all(ScreenUtil().setSp(15)),
       child: Row(
         children: [
-          Icon(
-            Icons.person,
-            size: ScreenUtil().setSp(50),
-          ),
+          if (imageUrl != null)
+            CircleAvatar(
+              radius: 25.r,
+              backgroundImage: NetworkImage(imageUrl!),
+            )
+          else
+            icon ?? Icon(
+              Icons.person,
+              size: 50.sp,
+            ),
           SizedBox(
             width: ScreenUtil().setWidth(10),
           ),
