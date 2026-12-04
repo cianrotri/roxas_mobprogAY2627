@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import '../screens/newsfeed_screen.dart';
 import '../screens/notification_screen.dart';
+import '../screens/profile_screen.dart';
 import '../widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -30,16 +31,23 @@ class _HomeScreenState extends State<HomeScreen> {
                 color: FB_PRIMARY,
                 fontFamily: 'Klavika',
               )
-            : CustomText(
-                text: 'Notifications',
-                fontSize: ScreenUtil().setSp(25),
-                color: FB_DARK_PRIMARY,
-                fontFamily: 'Klavika',
-              )
+            : _selectedIndex == 1
+                ? CustomText(
+                    text: 'Notifications',
+                    fontSize: ScreenUtil().setSp(25),
+                    color: FB_DARK_PRIMARY,
+                    fontFamily: 'Klavika',
+                  )
+                : CustomText(
+                    text: 'Profile',
+                    fontSize: ScreenUtil().setSp(25),
+                    color: FB_DARK_PRIMARY,
+                    fontFamily: 'Klavika',
+                  )
       ),
       body: PageView(
         controller: _pageController,
-        children: const <Widget>[NewsFeedScreen(), NotificationScreen()],
+        children: const <Widget>[NewsFeedScreen(), NotificationScreen(), ProfileScreen()],
         onPageChanged: (page) {
           setState(() {
             _selectedIndex = page;
