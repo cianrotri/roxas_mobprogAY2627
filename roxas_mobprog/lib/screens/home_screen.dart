@@ -39,7 +39,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     fontFamily: 'Klavika',
                   )
                 : CustomText(
-                    text: 'Profile',
+                    text: 'Grace Roxas',
                     fontSize: ScreenUtil().setSp(25),
                     color: FB_DARK_PRIMARY,
                     fontFamily: 'Klavika',

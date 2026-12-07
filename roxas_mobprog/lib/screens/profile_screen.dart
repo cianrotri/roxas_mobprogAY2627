@@ -16,6 +16,9 @@ class ProfileScreen extends StatefulWidget {
 }
  
 class _ProfileScreenState extends State<ProfileScreen> {
+
+  int selectedTab = 0;
+
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
@@ -35,7 +38,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       color: Colors.grey[300],
                       image: const DecorationImage(
                         image: NetworkImage(
-                          'https://picsum.photos/id/1060/800/400',
+                          'https://i.pinimg.com/1200x/42/19/15/421915c2753ced02e5139e03ed7c8f21.jpg',
                         ),
                         fit: BoxFit.cover,
                       ),
@@ -49,8 +52,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       children: [
                         const CircleAvatar(
                           radius: 50,
-                          backgroundImage: NetworkImage(
-                            'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
+                          backgroundImage: AssetImage(
+                            'assets/icons/grace_icon.jpg',
                           ),
                         ),
                         Positioned(
@@ -80,7 +83,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     CustomText(
-                      text: 'Cyrus Rj Robles',
+                      text: 'Grace Roxas',
                       fontWeight: FontWeight.bold,
                       fontSize: ScreenUtil().setSp(20),
                       color: Colors.black,
@@ -89,7 +92,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Row(
                       children: [
                         CustomText(
-                          text: '10K',
+                          text: '67K',
                           fontSize: ScreenUtil().setSp(15),
                           color: Colors.black,
                           fontWeight: FontWeight.bold,
@@ -109,7 +112,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         SizedBox(width: ScreenUtil().setWidth(5)),
                         CustomText(
-                          text: '1',
+                          text: '58',
                           fontSize: ScreenUtil().setSp(15),
                           color: Colors.black,
                           fontWeight: FontWeight.bold,
@@ -140,6 +143,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
               SizedBox(height: ScreenUtil().setHeight(10)),
               TabBar(
+                onTap: (index) {
+                  setState(() {
+                    selectedTab = index;
+                  });
+                },
                 indicatorColor: FB_DARK_PRIMARY,
                 tabs: [
                   Tab(
@@ -165,10 +173,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                 ],
               ),
-              SizedBox(
-                height: ScreenUtil().setHeight(1000),
-                child: TabBarView(children: [_posts(), _about(), _photos()]),
-              ),
+              if (selectedTab == 0)
+                _posts()
+              else if (selectedTab == 1)
+                _about()
+              else
+                _photos(),
             ],
           ),
         ),
@@ -180,29 +190,29 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Column(
       children: [
         PostCard(
-          userName: 'Cyrus Rj Robles',
-          postContent: 'Kamusta',
-          numOfLikes: 100,
+          userName: 'Grace Roxas',
+          postContent: 'Theme song ng pasko: Merry Christmas, Please Dont Call',
+          numOfLikes: 10000,
           date: 'October 11',
           avatarPath:
-              'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
+              'assets/icons/grace_icon.jpg',
         ),
         PostCard(
-          userName: 'Cyrus Rj Robles',
-          postContent: 'Exploring Flutter network images and custom widgets!',
+          userName: 'Grace Roxas',
+          postContent: 'Proof Hinata is genuinely the embodiment of sunshine!',
           numOfLikes: 100,
           date: 'October 11',
-          imageUrl: 'https://picsum.photos/id/237/600/400',
+          imageUrl: 'https://i.pinimg.com/1200x/30/30/ed/3030ed7d8c2ed369c5b01cf00a1d7937.jpg',
           avatarPath:
-              'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
+              'assets/icons/grace_icon.jpg',
         ),
         PostCard(
-          userName: 'Cyrus Rj Robles',
-          postContent: 'Testing local asset image in PostCard.',
+          userName: 'Grace Roxas',
+          postContent: 'Do NOT have sunshine in my pockets but I might just put sunflowers :]]]',
           numOfLikes: 100,
           date: 'October 11',
-          imageUrl: 'assets/images/owl.jpg',
-          avatarPath: 'assets/images/owl.jpg',
+          imageUrl: 'assets/images/sunflowers.jpg',
+          avatarPath: 'assets/icons/grace_icon.jpg',
         ),
       ],
     );
@@ -213,20 +223,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
       children: [
         CustomInformation(
           name: 'Works',
-          post: 'Krusty Crab',
-          description: 'Description',
-          imageUrl: 'https://picsum.photos/id/1062/200/200',
+          post: 'Adventurer Guild',
+          description: 'Explorers of Teyvat!',
+          imageUrl: 'https://static.wikia.nocookie.net/gensin-impact/images/8/80/Genshin_Impact.png/revision/latest/scale-to-width-down/1000?cb=20240331104358',
         ),
         CustomInformation(
           name: 'Graduated',
           post: 'National University',
           description: 'BSIT MWA',
-          imageUrl: 'assets/images/NUCCITLogo_Black.png',
+          imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/NU_shield.svg/1280px-NU_shield.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail',
         ),
         CustomInformation(
-          name: 'In a relationship',
+          name: 'Single',
           post: 'Manila',
-          description: 'since 2001',
+          description: 'since 2006',
           icon: Icon(Icons.favorite, size: ScreenUtil().setSp(35)),
         ),
       ],
@@ -235,6 +245,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
  
   Widget _photos() {
     return GridView.count(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
       primary: false,
       padding: const EdgeInsets.all(20),
       crossAxisSpacing: 10,
@@ -242,14 +254,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
       crossAxisCount: 2,
       children: <Widget>[
         Image.network(
-          'https://picsum.photos/id/237/400/400',
+          'https://i.pinimg.com/1200x/30/30/ed/3030ed7d8c2ed369c5b01cf00a1d7937.jpg',
           fit: BoxFit.cover,
         ),
         Container(
           padding: const EdgeInsets.all(8),
           color: Colors.teal[100],
-          child: Image.network(
-            'https://picsum.photos/id/1025/400/400',
+          child: Image.asset(
+            'assets/images/sunflowers.jpg',
             fit: BoxFit.cover,
           ),
         ),
@@ -259,7 +271,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             color: Colors.teal[200],
             image: const DecorationImage(
               image: NetworkImage(
-                'https://picsum.photos/id/1074/400/400',
+                'https://i.pinimg.com/1200x/42/19/15/421915c2753ced02e5139e03ed7c8f21.jpg',
               ),
               fit: BoxFit.cover,
             ),
@@ -268,8 +280,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
         Container(
           padding: const EdgeInsets.all(8),
           color: Colors.teal[300],
-          child: Image.network(
-            'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl.jpg',
+          child: Image.asset(
+            'assets/icons/grace_icon.jpg',
             fit: BoxFit.cover,
           ),
         ),
