@@ -1,75 +1,101 @@
-import 'package:roxas_mobprog/widgets/custom_text.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
- 
+
+import '../screens/detail_screen.dart';
+import '../widgets/custom_text.dart';
+
 class CustomInformation extends StatelessWidget {
   const CustomInformation({
     super.key,
     required this.name,
     required this.post,
     required this.description,
-    this.imageUrl,
-    this.icon,
+    this.icon = const Icon(Icons.person),
+    this.profileImageUrl = '',
+    this.atProfile = false,
+    this.date = '',
+    this.imageUrl = '',
+    this.numOfLikes = 0,
   });
- 
+
   final String name;
   final String post;
   final String description;
-  final String? imageUrl;
-  final Widget? icon;
+  final Icon icon;
+  final String profileImageUrl;
+  final String date;
+  final int numOfLikes;
+  final String imageUrl;
+  final bool atProfile;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.all(ScreenUtil().setSp(15)),
-      child: Row(
-        children: [
-          if (imageUrl != null)
-            CircleAvatar(
-              radius: 25.r,
-              backgroundImage: NetworkImage(imageUrl!),
-            )
-          else
-            icon ?? Icon(
-              Icons.person,
-              size: 50.sp,
+      child: InkWell(
+        onTap: () {
+          if (!atProfile && date.isNotEmpty) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => DetailScreen(
+                  userName: name,
+                  postContent: description,
+                  date: date,
+                  numOfLikes: numOfLikes,
+                  imageUrl: imageUrl,
+                  profileImageUrl: profileImageUrl,
+                ),
+              ),
+            );
+          }
+        },
+        child: Row(
+          children: [
+            profileImageUrl.isEmpty
+                ? icon
+                : CircleAvatar(
+                    radius: ScreenUtil().setSp(15),
+                    backgroundImage: NetworkImage(profileImageUrl),
+                  ),
+            SizedBox(width: ScreenUtil().setWidth(10)),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CustomText(
+                    text: name,
+                    fontSize: ScreenUtil().setSp(20),
+                    color: Colors.black,
+                    fontWeight: FontWeight.w800,
+                  ),
+                  CustomText(
+                    text: 'Posted: $post',
+                    fontSize: ScreenUtil().setSp(13),
+                    color: Colors.black,
+                  ),
+                  CustomText(
+                    text: description,
+                    fontSize: ScreenUtil().setSp(12),
+                    color: Colors.black,
+                    fontStyle: FontStyle.italic,
+                  ),
+                  if (date.isNotEmpty) ...[
+                    SizedBox(height: ScreenUtil().setHeight(5)),
+                    CustomText(
+                      text: date,
+                      fontSize: ScreenUtil().setSp(12),
+                      color: Colors.grey.shade400,
+                    ),
+                  ],
+                ],
+              ),
             ),
-          SizedBox(
-            width: ScreenUtil().setWidth(10),
-          ),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                CustomText(
-                  text: name,
-                  fontSize: ScreenUtil().setSp(20),
-                color: Colors.black,
-                fontWeight: FontWeight.w800,
-              ),
-              CustomText(
-                text: 'Posted: $post',
-                fontSize: ScreenUtil().setSp(13),
-                color: Colors.black,
-              ),
-              CustomText(
-                text: description,
-                fontSize: ScreenUtil().setSp(12),
-                color: Colors.black,
-                fontStyle: FontStyle.italic,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ],
-          ),
-          ),
-          const Spacer(),
-          const Icon(Icons.more_horiz),
-        ],
+            const Icon(Icons.more_horiz),
+          ],
+        ),
       ),
     );
   }
 }
- 
- 
- 

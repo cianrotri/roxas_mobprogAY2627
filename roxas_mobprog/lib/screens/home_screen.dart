@@ -24,30 +24,24 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         shadowColor: FB_TEXT_COLOR_WHITE,
         elevation: 2,
-        title: _selectedIndex == 0
-            ? CustomText(
-                text: 'KawaBook',
-                fontSize: ScreenUtil().setSp(25),
-                color: FB_PRIMARY,
-                fontFamily: 'Klavika',
-              )
-            : _selectedIndex == 1
-                ? CustomText(
-                    text: 'Notifications',
-                    fontSize: ScreenUtil().setSp(25),
-                    color: FB_DARK_PRIMARY,
-                    fontFamily: 'Klavika',
-                  )
-                : CustomText(
-                    text: 'Grace Roxas',
-                    fontSize: ScreenUtil().setSp(25),
-                    color: FB_DARK_PRIMARY,
-                    fontFamily: 'Klavika',
-                  )
+        title: CustomText(
+          text: _selectedIndex == 0
+              ? 'KawaBook'
+              : _selectedIndex == 1
+              ? 'Notifications'
+              : 'Cyrus Robles',
+          fontSize: ScreenUtil().setSp(25),
+          color: _selectedIndex == 0 ? FB_PRIMARY : FB_DARK_PRIMARY,
+          fontFamily: 'Klavika',
+        ),
       ),
       body: PageView(
         controller: _pageController,
-        children: const <Widget>[NewsFeedScreen(), NotificationScreen(), ProfileScreen()],
+        children: const <Widget>[
+          NewsFeedScreen(),
+          NotificationScreen(),
+          ProfileScreen(),
+        ],
         onPageChanged: (page) {
           setState(() {
             _selectedIndex = page;
@@ -60,7 +54,10 @@ class _HomeScreenState extends State<HomeScreen> {
         onTap: _onTappedBar,
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.notifications), label: 'Notifications'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.notifications),
+            label: 'Notifications',
+          ),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
         selectedItemColor: FB_PRIMARY,
