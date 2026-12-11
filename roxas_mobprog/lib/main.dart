@@ -1,5 +1,6 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:roxas_mobprog/screens/profile_screen.dart';
 import '/screens/home_screen.dart';
 import '/screens/newsfeed_screen.dart';
 import '/screens/notification_screen.dart';
@@ -24,6 +25,7 @@ class RoblesFacebook extends StatelessWidget {
             '/newsfeed': (context) => const NewsFeedScreen(),
             '/home': (context) => const HomeScreen(),
             '/notifications': (context) => const NotificationScreen(),
+            '/profile': (context) => const ProfileScreen(),
           }
         );
       },

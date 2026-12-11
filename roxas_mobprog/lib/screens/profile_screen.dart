@@ -1,11 +1,11 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
- 
+
 import '../widgets/custom_button.dart';
 import '../widgets/custom_info.dart';
 import '../widgets/post_card.dart';
 import '../widgets/custom_text.dart';
- 
+
 import '../constants.dart';
  
 class ProfileScreen extends StatefulWidget {
@@ -38,7 +38,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       color: Colors.grey[300],
                       image: const DecorationImage(
                         image: NetworkImage(
-                          'https://i.pinimg.com/1200x/42/19/15/421915c2753ced02e5139e03ed7c8f21.jpg',
+                          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR75ycskAnCfOp4uh47m97J4XRCJ8050N2g3ReC6r-9qt9lDiAWm0ED-wE&s=10',
                         ),
                         fit: BoxFit.cover,
                       ),
@@ -202,7 +202,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           postContent: 'Proof Hinata is genuinely the embodiment of sunshine!',
           numOfLikes: 100,
           date: 'October 11',
-          imageUrl: 'https://i.pinimg.com/1200x/30/30/ed/3030ed7d8c2ed369c5b01cf00a1d7937.jpg',
+          imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQctc9hcF4vUi0PxUHgAjIsvlc_e57GJlf2a2HGIvZRb5TgA-Pc7voffTA&s=10',
           avatarPath:
               'assets/icons/grace_icon.jpg',
         ),
@@ -254,7 +254,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       crossAxisCount: 2,
       children: <Widget>[
         Image.network(
-          'https://i.pinimg.com/1200x/30/30/ed/3030ed7d8c2ed369c5b01cf00a1d7937.jpg',
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR75ycskAnCfOp4uh47m97J4XRCJ8050N2g3ReC6r-9qt9lDiAWm0ED-wE&s=10',
           fit: BoxFit.cover,
         ),
         Container(
@@ -271,7 +271,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             color: Colors.teal[200],
             image: const DecorationImage(
               image: NetworkImage(
-                'https://i.pinimg.com/1200x/42/19/15/421915c2753ced02e5139e03ed7c8f21.jpg',
+                'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGnWr0L9y2Nxupo7rdFZARTsLW56sPb9qww0uagUzlnN6XTPlIQwYqyWw&s=10',
               ),
               fit: BoxFit.cover,
             ),
