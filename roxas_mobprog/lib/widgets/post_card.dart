@@ -24,8 +24,7 @@ class PostCard extends StatelessWidget {
   });
 
   ImageProvider getImageProvider(String path) {
-    // Select the matching Flutter image provider so feed cards can use either
-    // bundled assets or remote URLs without failing to render.
+
     if (path.startsWith('http://') || path.startsWith('https://')) {
       return NetworkImage(path);
     }

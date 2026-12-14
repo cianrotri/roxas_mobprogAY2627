@@ -5,7 +5,7 @@ import '../constants.dart';
 
 import '../widgets/custom_text.dart';
 
-class DetailScreen extends StatelessWidget {
+class DetailScreen extends StatefulWidget {
   final String userName;
   final String postContent;
   final String date;
@@ -24,28 +24,42 @@ class DetailScreen extends StatelessWidget {
   });
 
   @override
+  State<DetailScreen> createState() => _DetailScreenState();
+}
+
+class _DetailScreenState extends State<DetailScreen> {
+  late int numOfLikes;
+  bool isLiked = false;
+
+  @override 
+  void initState() {
+    super.initState();
+    numOfLikes = widget.numOfLikes;
+  }
+
+  @override
   Widget build(BuildContext context) {
     
     ImageProvider<Object>? imageProvider;
-    if (imageUrl.isNotEmpty) {
+    if (widget.imageUrl.isNotEmpty) {
       imageProvider =
-          (imageUrl.startsWith('http://') || imageUrl.startsWith('https://'))
-          ? NetworkImage(imageUrl)
-          : AssetImage(imageUrl);
+          (widget.imageUrl.startsWith('http://') || widget.imageUrl.startsWith('https://'))
+          ? NetworkImage(widget.imageUrl)
+          : AssetImage(widget.imageUrl);
     }
 
-    final ImageProvider<Object>? profileProvider = profileImageUrl.isEmpty
+    final ImageProvider<Object>? profileProvider = widget.profileImageUrl.isEmpty
         ? null
-        : (profileImageUrl.startsWith('http://') ||
-              profileImageUrl.startsWith('https://'))
-        ? NetworkImage(profileImageUrl)
-        : AssetImage(profileImageUrl);
+        : (widget.profileImageUrl.startsWith('http://') ||
+              widget.profileImageUrl.startsWith('https://'))
+        ? NetworkImage(widget.profileImageUrl)
+        : AssetImage(widget.profileImageUrl);
 
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
         title: CustomText(
-          text: userName,
+          text: widget.userName,
           fontSize: ScreenUtil().setSp(20),
           color: Colors.black,
         ),
@@ -82,7 +96,7 @@ class DetailScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         CustomText(
-                          text: userName,
+                          text: widget.userName,
                           fontSize: ScreenUtil().setSp(20),
                           color: Colors.black,
                           fontWeight: FontWeight.bold,
@@ -92,7 +106,7 @@ class DetailScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             CustomText(
-                              text: date,
+                              text: widget.date,
                               fontSize: ScreenUtil().setSp(15),
                               color: Colors.grey,
                             ),
@@ -118,7 +132,7 @@ class DetailScreen extends StatelessWidget {
                 ),
                 alignment: Alignment.centerLeft,
                 child: CustomText(
-                  text: postContent,
+                  text: widget.postContent,
                   fontSize: ScreenUtil().setSp(18),
                   color: Colors.black,
                 ),
@@ -133,12 +147,22 @@ class DetailScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     TextButton.icon(
-                      onPressed: () {},
-                      icon: const Icon(Icons.thumb_up, color: FB_DARK_PRIMARY),
+                      onPressed: () {
+                        setState(() {
+                          isLiked = !isLiked;
+                          if (isLiked) {
+                            numOfLikes++;
+                          } else {
+                            numOfLikes--;
+                          }
+                        });
+                      },
+                      icon: Icon(
+                        isLiked ? Icons.thumb_up : Icons.thumb_up_outlined,
+                        color: FB_DARK_PRIMARY,
+                      ),
                       label: CustomText(
-                        text: (numOfLikes == 0)
-                            ? 'Like'
-                            : numOfLikes.toString(),
+                        text: numOfLikes == 0 ? 'Like' : numOfLikes.toString(),
                         fontSize: ScreenUtil().setSp(12),
                         color: FB_DARK_PRIMARY,
                       ),

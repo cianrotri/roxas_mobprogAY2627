@@ -29,6 +29,15 @@ class CustomInformation extends StatelessWidget {
   final String imageUrl;
   final bool atProfile;
 
+  ImageProvider getImageProvider(String path) {
+
+    if (path.startsWith('http://') || path.startsWith('https://')) {
+      return NetworkImage(path);
+    }
+
+    return AssetImage(path);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -57,7 +66,7 @@ class CustomInformation extends StatelessWidget {
                 ? icon
                 : CircleAvatar(
                     radius: ScreenUtil().setSp(15),
-                    backgroundImage: NetworkImage(profileImageUrl),
+                    backgroundImage: getImageProvider(profileImageUrl),
                   ),
             SizedBox(width: ScreenUtil().setWidth(10)),
             Expanded(

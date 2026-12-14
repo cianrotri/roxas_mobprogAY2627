@@ -29,7 +29,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ? 'KawaBook'
               : _selectedIndex == 1
               ? 'Notifications'
-              : 'Cyrus Robles',
+              : 'Grace Roxas',
           fontSize: ScreenUtil().setSp(25),
           color: _selectedIndex == 0 ? FB_PRIMARY : FB_DARK_PRIMARY,
           fontFamily: 'Klavika',
@@ -54,10 +54,7 @@ class _HomeScreenState extends State<HomeScreen> {
         onTap: _onTappedBar,
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.notifications),
-            label: 'Notifications',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.notifications), label: 'Notifications'),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
         selectedItemColor: FB_PRIMARY,
